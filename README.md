@@ -90,3 +90,4 @@ pan-eservice/
 │   └── img/gpay-qr.svg  # REPLACE with your real GPay QR
 └── uploads/             # photos & payment screenshots (auto-created)
 ```
+# e-sevai
