@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — PAN e-Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="tricolor"><span></span><span></span><span></span></div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="t">PAN e-Service</div>
+      <div class="s">Admin console</div>
+    </div>
+    <nav class="nav">
+      <a href="#" data-sec="overview" class="active">Overview</a>
+      <a href="#" data-sec="profile">Profile</a>
+      <a href="#" data-sec="modules">Module Management</a>
+      <a href="#" data-sec="applications">Applications</a>
+      <a href="#" data-sec="payments">Payments</a>
+      <a href="#" id="nav-logout">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="who">Admin: <b id="who-name">…</b></div>
+      <button class="btn btn-ghost btn-sm" id="btn-logout">Logout</button>
+    </div>
+    <div id="msg" class="msg"></div>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="section active" id="sec-overview">
+      <h2 class="page-title">Overview</h2>
+      <p class="page-sub">Portal activity at a glance.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="n" id="st-clients">0</div><div class="l">Registered clients</div></div>
+        <div class="stat"><div class="n" id="st-apps">0</div><div class="l">Applications</div></div>
+        <div class="stat"><div class="n" id="st-pending">0</div><div class="l">Payments pending</div></div>
+        <div class="stat"><div class="n" id="st-amount">₹0</div><div class="l">Approved collection</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">Pending payment approvals</h3>
+        <p style="color:var(--muted);font-size:14.5px;margin-bottom:14px">Verify the uploaded Google Pay screenshot, then approve or reject.</p>
+        <table>
+          <thead><tr><th>#</th><th>User</th><th>Service</th><th>Amount (₹)</th><th>Screenshot</th><th>Action</th></tr></thead>
+          <tbody id="pending-body"><tr><td colspan="6">Nothing pending.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section class="section" id="sec-profile">
+      <h2 class="page-title">Admin profile</h2>
+      <p class="page-sub">Update your details and change the default password.</p>
+      <div class="card">
+        <div class="grid-2">
+          <div><label>Full name</label><input id="pf-name"></div>
+          <div><label>Phone</label><input id="pf-phone"></div>
+        </div>
+        <label>New password (optional)</label>
+        <input id="pf-pass" type="password" placeholder="Leave blank to keep current">
+        <br>
+        <button class="btn btn-accent" id="btn-save-profile">Save changes</button>
+      </div>
+    </section>
+
+    <!-- ============ MODULES ============ -->
+    <section class="section" id="sec-modules">
+      <h2 class="page-title">Module management</h2>
+      <p class="page-sub">Add, edit, price, enable or disable the services shown to clients.</p>
+      <div class="card" style="margin-bottom:20px">
+        <h3 id="mod-form-title">Add module</h3>
+        <input type="hidden" id="md-id">
+        <div class="grid-2">
+          <div><label>Code (unique, no spaces)</label><input id="md-code" placeholder="e.g. pan_reprint"></div>
+          <div><label>Name</label><input id="md-name" placeholder="e.g. PAN Card Reprint"></div>
+          <div><label>Fee (₹)</label><input id="md-fee" type="number" min="0" step="0.01"></div>
+          <div><label>Status</label>
+            <select id="md-active"><option value="true">Active</option><option value="false">Inactive</option></select>
+          </div>
+        </div>
+        <label>Description</label><textarea id="md-desc"></textarea>
+        <br>
+        <button class="btn btn-accent" id="btn-save-module">Save module</button>
+        <button class="btn btn-ghost" id="btn-reset-module">Clear</button>
+      </div>
+      <table>
+        <thead><tr><th>Code</th><th>Name</th><th>Fee (₹)</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="mods-body"></tbody>
+      </table>
+    </section>
+
+    <!-- ============ APPLICATIONS ============ -->
+    <section class="section" id="sec-applications">
+      <h2 class="page-title">Applications</h2>
+      <p class="page-sub">Open any application to review the client's details and documents, request corrections, or upload the finished card.</p>
+      <table>
+        <thead><tr><th>#</th><th>Client</th><th>Service</th><th>Docs</th><th>Date</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+        <tbody id="appl-body"><tr><td colspan="8">No applications yet.</td></tr></tbody>
+      </table>
+    </section>
+
+    <!-- ============ APPLICATION REVIEW (detail) ============ -->
+    <section class="section" id="sec-review">
+      <button class="btn btn-ghost btn-sm" id="btn-back-apps">← Back to applications</button>
+      <h2 class="page-title" style="margin-top:14px" id="rv-title">Review application</h2>
+      <p class="page-sub" id="rv-sub"></p>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>Applicant details</h3>
+        <div id="rv-details" class="kv-grid"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>Uploaded documents</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Click an image to enlarge. PDFs open in a new tab.</p>
+        <div id="rv-docs" class="doc-grid"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>Payment</h3>
+        <div id="rv-payment" style="margin-top:10px"></div>
+      </div>
+
+      <div class="grid-2" style="gap:18px">
+        <div class="card">
+          <h3>Request correction</h3>
+          <p style="color:var(--muted);font-size:14px">Send a message to the client, e.g. <i>"Aadhaar image not clear — retake and upload again"</i> or <i>"Bank proof missing, please upload."</i> The client gets it on their dashboard and by email, and can re-upload.</p>
+          <label>Message to client</label>
+          <textarea id="rv-remark" placeholder="Describe what needs to be fixed…"></textarea>
+          <br>
+          <button class="btn btn-accent" id="btn-send-remark">Send correction message</button>
+        </div>
+        <div class="card">
+          <h3>Upload final card</h3>
+          <p style="color:var(--muted);font-size:14px">Once the payment is approved and documents are verified, upload the issued PAN / Smart card (PNG, JPG or PDF). This completes the application and notifies the client.</p>
+          <label>Card file</label>
+          <input id="rv-card" type="file" accept=".png,.jpg,.jpeg,.pdf">
+          <div id="rv-card-current" style="margin-top:8px;font-size:14px"></div>
+          <br>
+          <button class="btn btn-green" id="btn-upload-card">Upload card &amp; complete</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAYMENTS ============ -->
+    <section class="section" id="sec-payments">
+      <h2 class="page-title">Payment list</h2>
+      <p class="page-sub">All payments submitted by clients. Click a screenshot to view it full size.</p>
+      <table>
+        <thead><tr><th>#</th><th>User</th><th>Service</th><th>Amount (₹)</th><th>Method</th><th>Date</th><th>Screenshot</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="pays-body"><tr><td colspan="9">No payments yet.</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<!-- screenshot viewer -->
+<div class="modal-bg" id="shot-modal">
+  <div class="modal" style="max-width:560px;text-align:center">
+    <img id="shot-full" src="" alt="Payment screenshot" style="max-width:100%;border-radius:10px">
+    <br><br>
+    <button class="btn btn-ghost" onclick="$('#shot-modal').removeClass('open')">Close</button>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>

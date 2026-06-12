@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAN e-Service Portal — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="tricolor"><span></span><span></span><span></span></div>
+
+<div class="auth-wrap">
+  <div class="auth-hero">
+    <div class="emblem">🪪</div>
+    <h1>PAN <em>e-Service</em> Portal</h1>
+    <p>Apply, update and track your PAN card services online — no queues, no paperwork runs. Pay securely with Google Pay and follow every application to approval.</p>
+    <ul>
+      <li>New PAN card application (Form 49A)</li>
+      <li>PAN updation &amp; correction</li>
+      <li>New chip-based Smart PAN card</li>
+    </ul>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card card">
+      <div class="tabs">
+        <button id="tab-login" class="active" type="button">Sign in</button>
+        <button id="tab-register" type="button">Create account</button>
+      </div>
+
+      <div id="msg" class="msg"></div>
+
+      <!-- LOGIN -->
+      <div id="pane-login">
+        <label for="li-email">Email</label>
+        <input id="li-email" type="email" placeholder="you@example.com" autocomplete="email">
+        <label for="li-pass">Password</label>
+        <input id="li-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+        <br><br>
+        <button id="btn-login" class="btn btn-accent" style="width:100%">Sign in</button>
+        <p style="margin-top:14px;font-size:13px;color:var(--muted)">Admins sign in here too — you'll be routed to the admin dashboard automatically.</p>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="pane-register" style="display:none">
+        <label for="rg-name">Full name</label>
+        <input id="rg-name" type="text" placeholder="As per Aadhaar">
+        <label for="rg-email">Email</label>
+        <input id="rg-email" type="email" placeholder="you@example.com" autocomplete="email">
+        <label for="rg-pass">Set password</label>
+        <input id="rg-pass" type="password" placeholder="Minimum 6 characters" autocomplete="new-password">
+        <label for="rg-pass2">Confirm password</label>
+        <input id="rg-pass2" type="password" autocomplete="new-password">
+        <br><br>
+        <button id="btn-register" class="btn" style="width:100%">Create account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/index.js"></script>
+</body>
+</html>

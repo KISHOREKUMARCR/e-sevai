@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard — PAN e-Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="tricolor"><span></span><span></span><span></span></div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="t">PAN e-Service</div>
+      <div class="s">Citizen dashboard</div>
+    </div>
+    <nav class="nav">
+      <a href="#" data-sec="services" class="active">Services</a>
+      <a href="#" data-sec="profile">My Profile</a>
+      <a href="#" data-sec="applications">My Applications</a>
+      <a href="#" id="nav-logout">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="who">Signed in as <b id="who-name">…</b></div>
+      <button class="btn btn-ghost btn-sm" id="btn-logout">Logout</button>
+    </div>
+    <div id="msg" class="msg"></div>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section active" id="sec-services">
+      <h2 class="page-title">Available services</h2>
+      <p class="page-sub">Choose a service to start a new application. Complete your profile first so your details auto-fill.</p>
+      <div class="svc-grid" id="svc-grid"></div>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section class="section" id="sec-profile">
+      <h2 class="page-title">My profile</h2>
+      <p class="page-sub">This personal information is used to fill your service applications.</p>
+      <div class="card">
+        <div class="grid-2">
+          <div><label>Full name *</label><input id="pf-name"></div>
+          <div><label>Father's name</label><input id="pf-father"></div>
+          <div><label>Date of birth</label><input id="pf-dob" type="date"></div>
+          <div><label>Gender</label>
+            <select id="pf-gender"><option value="">Select…</option><option>Male</option><option>Female</option><option>Other</option></select>
+          </div>
+          <div><label>Phone number</label><input id="pf-phone" type="tel" maxlength="15"></div>
+          <div><label>Aadhaar number</label><input id="pf-aadhaar" maxlength="12" placeholder="12-digit Aadhaar"></div>
+        </div>
+        <label>Address</label><textarea id="pf-address" placeholder="House no., street, locality"></textarea>
+        <div class="grid-2">
+          <div><label>City</label><input id="pf-city"></div>
+          <div><label>State</label><input id="pf-state"></div>
+          <div><label>PIN code</label><input id="pf-pincode" maxlength="6"></div>
+          <div><label>New password (optional)</label><input id="pf-pass" type="password" placeholder="Leave blank to keep current"></div>
+        </div>
+        <label>Passport-size photo</label>
+        <input id="pf-photo" type="file" accept="image/*">
+        <img id="pf-photo-prev" class="photo-preview" alt="Photo preview">
+        <br>
+        <button class="btn btn-accent" id="btn-save-profile">Save profile</button>
+      </div>
+    </section>
+
+    <!-- ============ APPLY FORM ============ -->
+    <section class="section" id="sec-apply">
+      <h2 class="page-title" id="apply-title">Application</h2>
+      <p class="page-sub" id="apply-sub"></p>
+      <div class="card">
+        <div class="grid-2">
+          <div><label>Applicant name *</label><input id="ap-name"></div>
+          <div><label>Father's name</label><input id="ap-father"></div>
+          <div><label>Date of birth *</label><input id="ap-dob" type="date"></div>
+          <div><label>Gender</label>
+            <select id="ap-gender"><option value="">Select…</option><option>Male</option><option>Female</option><option>Other</option></select>
+          </div>
+          <div><label>Phone number *</label><input id="ap-phone" type="tel"></div>
+          <div><label>Aadhaar number</label><input id="ap-aadhaar" maxlength="12"></div>
+        </div>
+        <div id="ap-pan-wrap" style="display:none">
+          <label>Existing PAN number *</label><input id="ap-pan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase">
+          <label>What needs updating?</label>
+          <textarea id="ap-changes" placeholder="e.g. correct spelling of name, change address"></textarea>
+        </div>
+        <label>Address for delivery *</label><textarea id="ap-address"></textarea>
+        <div class="grid-2">
+          <div><label>City</label><input id="ap-city"></div>
+          <div><label>State</label><input id="ap-state"></div>
+          <div><label>PIN code</label><input id="ap-pincode" maxlength="6"></div>
+        </div>
+        <h3 style="margin-top:24px">Upload documents <span style="font-size:13px;color:var(--muted);font-weight:400">(PNG, JPG or PDF)</span></h3>
+        <div class="grid-2">
+          <div><label>Aadhaar card *</label><input id="ap-doc-aadhaar" type="file" accept="image/*,.pdf"></div>
+          <div><label>Passport-size photo *</label><input id="ap-doc-photo" type="file" accept="image/*,.pdf"></div>
+          <div><label>Signature</label><input id="ap-doc-signature" type="file" accept="image/*,.pdf"></div>
+          <div><label>Bank proof (passbook / statement)</label><input id="ap-doc-bank" type="file" accept="image/*,.pdf"></div>
+        </div>
+        <br>
+        <button class="btn btn-accent" id="btn-submit-app">Submit &amp; proceed to payment</button>
+        <button class="btn btn-ghost" id="btn-cancel-app">Cancel</button>
+      </div>
+    </section>
+
+    <!-- ============ MY APPLICATIONS ============ -->
+    <section class="section" id="sec-applications">
+      <h2 class="page-title">My applications</h2>
+      <p class="page-sub">Track status, complete pending payments, fix corrections and download your card.</p>
+      <table>
+        <thead><tr><th>#</th><th>Service</th><th>Fee (₹)</th><th>Date</th><th>Status</th><th>Admin message</th><th>Action</th></tr></thead>
+        <tbody id="apps-body"><tr><td colspan="7">No applications yet.</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<!-- ============ RE-UPLOAD MODAL ============ -->
+<div class="modal-bg" id="reup-modal">
+  <div class="modal">
+    <h3>Re-upload documents</h3>
+    <p style="color:var(--muted);font-size:14.5px" id="reup-remark"></p>
+    <p style="font-size:13.5px;color:var(--muted)">Upload only the document(s) the admin asked you to retake.</p>
+    <label>Aadhaar card</label><input id="re-aadhaar" type="file" accept="image/*,.pdf">
+    <label>Passport-size photo</label><input id="re-photo" type="file" accept="image/*,.pdf">
+    <label>Signature</label><input id="re-signature" type="file" accept="image/*,.pdf">
+    <label>Bank proof</label><input id="re-bank" type="file" accept="image/*,.pdf">
+    <div id="reup-msg" class="msg"></div>
+    <br>
+    <button class="btn btn-green" id="btn-reup-send" style="width:100%">Submit re-uploaded documents</button>
+    <button class="btn btn-ghost" id="btn-reup-close" style="width:100%;margin-top:10px">Close</button>
+  </div>
+</div>
+
+<!-- ============ PAYMENT MODAL ============ -->
+<div class="modal-bg" id="pay-modal">
+  <div class="modal">
+    <h3>Pay with Google Pay</h3>
+    <p style="color:var(--muted);font-size:14.5px" id="pay-service"></p>
+    <div class="qr-box">
+      <!-- Replace img/gpay-qr.svg with your real Google Pay QR code image -->
+      <img src="/static/img/gpay-qr.svg" alt="Google Pay QR code">
+      <div class="amt">₹ <span id="pay-amount">0</span></div>
+      <div style="font-size:13px;color:var(--muted)">Scan with Google Pay and complete the payment</div>
+    </div>
+    <label>Upload payment screenshot (proof)</label>
+    <input type="file" id="pay-shot" accept="image/*">
+    <div id="pay-msg" class="msg"></div>
+    <br>
+    <button class="btn btn-green" id="btn-pay-ok" style="width:100%">OK — Payment Done</button>
+    <button class="btn btn-ghost" id="btn-pay-close" style="width:100%;margin-top:10px">Close</button>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/client.js"></script>
+</body>
+</html>
